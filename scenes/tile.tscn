@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://bscm8iaoc52py"]
+
+[ext_resource type="Script" uid="uid://dhy80t6c35u44" path="res://scripts/tile_node.gd" id="1_rer3s"]
+[ext_resource type="ArrayMesh" uid="uid://d1v4lxhr7wpw6" path="res://meshes/hex_tile.mesh" id="2_h473p"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywnoi"]
+albedo_color = Color(0.45490196, 0.25490198, 0.6745098, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ywnoi"]
+points = PackedVector3Array(0, 0, 1.155, 0, 0, -1.155, 1, 0, 0.577, -1, 0, 0.577, 1, 0, -0.577, -1, 0, -0.577, 0, -1, 0)
+
+[node name="Tile" type="MeshInstance3D"]
+mesh = ExtResource("2_h473p")
+surface_material_override/0 = SubResource("StandardMaterial3D_ywnoi")
+script = ExtResource("1_rer3s")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("ConvexPolygonShape3D_ywnoi")

@@ -1,0 +1,49 @@
+[gd_scene load_steps=10 format=3 uid="uid://cu632opuhe55s"]
+
+[ext_resource type="Script" uid="uid://bhiyuqx011o8r" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://b1qaq2rlgy7ar" path="res://scenes/Canon.blend" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bmgedkaseec0l" path="res://scenes/Soldier.blend" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bwh8dh01fnma7" path="res://scenes/Cavalry.blend" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bi68jp3snbrs5" path="res://scenes/map.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dhy7wct32weji" path="res://scenes/player_camera.tscn" id="6_tefeu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tefeu"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_o6xl0"]
+sky_material = SubResource("ProceduralSkyMaterial_tefeu")
+
+[sub_resource type="Environment" id="Environment_tipki"]
+background_mode = 2
+sky = SubResource("Sky_o6xl0")
+tonemap_mode = 2
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_jyhfs")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_tipki")
+
+[node name="Canon" parent="." instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09996605, 0, 0.020458221)
+
+[node name="Soldier" parent="." instance=ExtResource("3_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.962054, -2.3841858e-07, 0.33593655)
+
+[node name="Cavalry" parent="." instance=ExtResource("4_tefeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8470979, 0, -0.03224039)
+
+[node name="Plane" parent="Cavalry" index="0"]
+transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 1, 0, 6.119594e-08, 0, -0.7, 0, 1, 0)
+
+[node name="PlayerPivot" parent="." instance=ExtResource("6_tefeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.306835)
+
+[node name="THE_MAP" parent="." instance=ExtResource("5_tbgi4")]
+
+[editable path="Cavalry"]
