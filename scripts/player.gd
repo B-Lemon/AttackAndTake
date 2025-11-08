@@ -1,6 +1,14 @@
-extends Marker3D
+class_name Player extends Node
 
-@onready var camNode : Camera3D = $PlayerCamera
+@onready var camNode : Camera3D = $PlayerPivot/PlayerCamera
+@onready var pivNode : Marker3D = $PlayerPivot
+
+# Player and Turn Data
+var PlayerName : String
+var index : int # First player, second, so on.
+var isTurn : bool = false
+
+signal turnEnd
 
 # Boundaries. They need to change per map, so aren't constants
 var MaxX : float = 2000
@@ -53,24 +61,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			rotatingLeft = event.pressed
 		if event.is_action("rotate_right"):
 			rotatingRight  = event.pressed
+		if isTurn:
+			if event.is_action_released("enter"):
+				turnEnd.emit()
 
 func moveCamera(delta : float):
 	updateCamDirectionXZ()
 	if movingLeft:
-		position += camDirectionXZ.rotated(Vector3(0,1,0), PI/2)*camNode.position.y*moveSpeed*delta
+		pivNode.position += camDirectionXZ.rotated(Vector3(0,1,0), PI/2)*camNode.position.y*moveSpeed*delta
 	if movingRight:
-		position += camDirectionXZ.rotated(Vector3(0,1,0), -PI/2)*camNode.position.y*moveSpeed*delta
+		pivNode.position += camDirectionXZ.rotated(Vector3(0,1,0), -PI/2)*camNode.position.y*moveSpeed*delta
 	if movingForward: 
-		position += camDirectionXZ*camNode.position.y*moveSpeed*delta
+		pivNode.position += camDirectionXZ*camNode.position.y*moveSpeed*delta
 	if movingBackward:
-		position -= camDirectionXZ*camNode.position.y*moveSpeed*delta
+		pivNode.position -= camDirectionXZ*camNode.position.y*moveSpeed*delta
 	if rotatingLeft:
-		rotate(Vector3(0,1,0),0.1)
+		pivNode.rotate(Vector3(0,1,0),0.1)
 	if rotatingRight: 
-		rotate(Vector3(0,1,0),-0.1)
+		pivNode.rotate(Vector3(0,1,0),-0.1)
 
 func castClickRay(mousePos : Vector2) -> Dictionary:
-	var spaceState : PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var spaceState : PhysicsDirectSpaceState3D = pivNode.get_world_3d().direct_space_state
 	var origin : Vector3 = camNode.project_ray_origin(mousePos)
 	var end : Vector3 = origin + camNode.project_ray_normal(mousePos) * rayLength
 	var query = PhysicsRayQueryParameters3D.create(origin,end)
@@ -79,7 +90,7 @@ func castClickRay(mousePos : Vector2) -> Dictionary:
 	return resut
 
 func getCamToPivotDirection() -> Vector3:
-	var vec : Vector3 = global_position - camNode.global_position
+	var vec : Vector3 = pivNode.global_position - camNode.global_position
 	return vec.normalized()
 
 func updateCamDirectionXZ():

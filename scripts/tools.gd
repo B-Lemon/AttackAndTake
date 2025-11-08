@@ -12,7 +12,7 @@ func build_map() -> void:
 	var tileScene : PackedScene = preload("res://scenes/tile.tscn")
 	
 	for j in range(0, 152):
-		for i in range( (j/2) , 80 + (j/2)):
+		for i in range( 1 + (j/2) , 81 + (j/2)):
 			var new_tile = tileScene.instantiate()
 			var tile_data = Tile.new()
 			
