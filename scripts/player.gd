@@ -36,6 +36,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	moveCamera(delta)
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	
 	if event is InputEventMouseButton:

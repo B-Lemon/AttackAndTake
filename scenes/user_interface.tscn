@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid="uid://cor78fd0m2mfj"]
+
+[ext_resource type="Script" uid="uid://rs2fleijk2in" path="res://scripts/user_interface.gd" id="1_l2bgj"]
+[ext_resource type="PackedScene" uid="uid://c7jj2bn5dqse8" path="res://scenes/menu.tscn" id="2_y1h3b"]
+
+[node name="UserInterface" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l2bgj")
+
+[node name="PlayerList" type="ItemList" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+auto_width = true
+auto_height = true
+item_count = 1
+item_0/text = "Players:"
+
+[node name="DebugLog" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 129.0
+grow_vertical = 0
+text = "Debug Messages"
+fit_content = true
+autowrap_mode = 0
+
+[node name="GameChat" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_right = 167.0
+offset_bottom = 78.0
+vertical_alignment = 2
+
+[node name="Menu" parent="." instance=ExtResource("2_y1h3b")]
+layout_mode = 1

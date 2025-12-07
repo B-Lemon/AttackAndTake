@@ -14,6 +14,10 @@ config/name="NewGame"
 run/main_scene="uid://cu632opuhe55s"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 
+[debug]
+
+gdscript/warnings/inferred_declaration=1
+
 [input]
 
 click={

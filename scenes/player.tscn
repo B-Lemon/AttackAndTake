@@ -15,5 +15,5 @@ transform = Transform3D(-4.371139e-08, 0.70710677, -0.70710677, 0, 0.70710677, 0
 fov = 100.0
 
 [node name="MeshForDebuggin" type="MeshInstance3D" parent="PlayerPivot"]
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("BoxMesh_7pa0d")

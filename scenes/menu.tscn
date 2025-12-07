@@ -1,0 +1,91 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7jj2bn5dqse8"]
+
+[ext_resource type="Script" uid="uid://ks4x7n10m54n" path="res://scripts/menu.gd" id="1_tx5wa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cllq7"]
+bg_color = Color(0, 0, 0.11971644, 0.6627451)
+
+[node name="Menu" type="CenterContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tx5wa")
+
+[node name="PanelContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="PanelContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cllq7")
+
+[node name="Margin" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="StartButtons" type="VBoxContainer" parent="PanelContainer/Margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Singleplayer" type="Button" parent="PanelContainer/Margin/StartButtons"]
+layout_mode = 2
+text = "  Singleplayer  "
+
+[node name="Multiplayer" type="Button" parent="PanelContainer/Margin/StartButtons"]
+layout_mode = 2
+text = "Multiplayer"
+
+[node name="Exit" type="Button" parent="PanelContainer/Margin/StartButtons"]
+layout_mode = 2
+text = "Exit"
+
+[node name="NetworkButtons" type="VBoxContainer" parent="PanelContainer/Margin"]
+visible = false
+layout_mode = 2
+
+[node name="NameContainer" type="HBoxContainer" parent="PanelContainer/Margin/NetworkButtons"]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="PanelContainer/Margin/NetworkButtons/NameContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/Margin/NetworkButtons/NameContainer"]
+layout_mode = 2
+text = "Name:"
+
+[node name="NameEdit" type="LineEdit" parent="PanelContainer/Margin/NetworkButtons/NameContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="ServerContainer" type="HBoxContainer" parent="PanelContainer/Margin/NetworkButtons"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="PanelContainer/Margin/NetworkButtons/ServerContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/Margin/NetworkButtons/ServerContainer"]
+layout_mode = 2
+text = "Server:"
+
+[node name="ServerEdit" type="LineEdit" parent="PanelContainer/Margin/NetworkButtons/ServerContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+placeholder_text = "localhost"
+expand_to_text_length = true
+
+[node name="Buttons" type="HBoxContainer" parent="PanelContainer/Margin/NetworkButtons"]
+layout_mode = 2
+
+[node name="Join" type="Button" parent="PanelContainer/Margin/NetworkButtons/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Join"
+
+[node name="Host" type="Button" parent="PanelContainer/Margin/NetworkButtons/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Host"
